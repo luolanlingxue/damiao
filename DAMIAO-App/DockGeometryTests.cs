@@ -1,0 +1,5 @@
+using System;using System.Drawing;
+class DockGeometryTests{
+ static void Check(bool ok,string message){if(!ok)throw new Exception(message);}
+ static void Main(){var a=new Rectangle(0,0,1920,1040);Check(DockGeometry.Detect(new Rectangle(-28,300,560,455),a,70,true,true,true)=="left","left");Check(DockGeometry.Detect(new Rectangle(1472,300,560,455),a,70,true,true,true)=="right","right");Check(DockGeometry.Detect(new Rectangle(400,12,560,455),a,70,true,true,true)=="","top must not dock");Check(DockGeometry.Detect(new Rectangle(400,585,560,455),a,70,true,true,true)=="","bottom must not dock");Check(DockGeometry.Detect(new Rectangle(-28,300,560,455),a,70,false,true,true)=="","shared edge excluded");Check(DockGeometry.Detect(new Rectangle(400,300,560,455),a,70,true,true,true)=="","center");var left=new Rectangle(-1920,0,1920,1040);Check(DockGeometry.Detect(new Rectangle(-1948,300,560,455),left,70,true,true,true)=="left","negative monitor");Check(DockGeometry.Anchor(new Rectangle(1700,900,560,455),a,"right")==new Point(1360,585),"clamp");Console.WriteLine("8 docking geometry checks passed.");}
+}

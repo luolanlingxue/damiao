@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>暖暖的闹钟</title><script src="ui-theme.js"></script><link rel="stylesheet" href="ui-theme.css"><link rel="stylesheet" href="alarm-panel.css"><link rel="stylesheet" href="ui-night.css"><link rel="stylesheet" href="select-menu.css"><link rel="stylesheet" href="animated-list.css"><link rel="stylesheet" href="star-border.css"></head>
+<body><main>
+<header><div class="eyebrow"><span class="paw">✦</span> DAMIAO · 与暖暖的约定</div><div class="heading"><h1 id="heading">闹钟</h1></div><p id="summary" aria-live="polite">本喵会记住每一个约定。</p></header>
+<div class="tabs" role="tablist" aria-label="时间工具"><button role="tab" aria-selected="true" id="tab-alarm" data-tab="alarm">闹钟</button><button role="tab" aria-selected="false" id="tab-countdown" data-tab="countdown">倒计时</button></div>
+<section id="presets" hidden aria-label="快速倒计时"><span>快速开始</span><div><button data-preset="5">5 分钟</button><button data-preset="10">10 分钟</button><button data-preset="25">25 分钟</button><button data-preset="45">45 分钟</button></div></section>
+<div id="list" aria-label="时间约定列表"></div><div id="empty" hidden><div class="empty-clock">◷</div><h2>留一点时间给暖暖</h2><p>点右下角 ＋，和本喵约定一个时间吧。</p></div>
+<footer><span class="status-dot"></span>关闭面板后，猫爪仍会陪暖暖计时</footer><button class="add" id="add" aria-label="新增闹钟">＋</button>
+</main>
+<dialog id="editor" aria-labelledby="editor-title"><form id="form">
+<div class="modal-top"><span id="editor-tag">新的约定</span><button type="button" class="icon" id="cancel" aria-label="取消">×</button></div>
+<h2 id="editor-title">添加闹钟</h2><p id="relative">选择暖暖约定的时间</p>
+<div class="wheels" id="wheels"><div class="wheel-col"><span>时</span><div class="wheel" id="hours" role="listbox" aria-label="小时" tabindex="0"></div></div><span class="colon">:</span><div class="wheel-col"><span>分</span><div class="wheel" id="minutes" role="listbox" aria-label="分钟" tabindex="0"></div></div></div>
+<div class="duration" id="duration" hidden><label><input id="duration-h" type="number" min="0" max="168" value="0" inputmode="numeric">小时</label><b>:</b><label><input id="duration-m" type="number" min="0" max="59" value="25" inputmode="numeric">分钟</label><b>:</b><label><input id="duration-s" type="number" min="0" max="59" value="0" inputmode="numeric">秒</label></div>
+<label class="field" id="repeat-field">重复<select id="repeat"><option value="once">仅一次</option><option value="daily">每日提醒</option><option value="weekdays">周一至周五</option></select></label><label class="field">声音<select id="mode"><option value="animation">静音</option><option value="both">铃声</option></select></label><label class="field" id="volume-field" hidden>提醒音量 <span id="volume-label">50%</span><input id="volume" type="range" min="0" max="100" value="50"></label><div id="more" hidden><label class="field">约定名称<input id="title" maxlength="60" placeholder="例如：喝水、休息、开会" autocomplete="off"></label><button id="delete" class="delete" type="button" hidden>删除这个约定</button></div>
+<p class="error" id="error" role="alert"></p><div class="actions"><button id="more-toggle" type="button" aria-expanded="false">更多设置</button><button type="submit" class="primary" id="save">完成</button></div><p class="save-note" id="save-note" hidden></p>
+</form></dialog><div id="toast" role="status" hidden></div>
+<script src="alarm-panel-model.js"></script><script src="alarm-panel.js"></script><script src="select-menu.js"></script><script src="star-border.js"></script><script src="animated-list.js"></script></body></html>

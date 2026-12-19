@@ -1,0 +1,15 @@
+nav.pill-tabs{position:relative;border-radius:999px;isolation:isolate;--pill-fill-color:#d6b17d;--pill-ink:#292218}
+nav.pill-tabs button{position:relative;overflow:hidden;isolation:isolate;border-radius:999px;min-height:36px;background:transparent!important;box-shadow:none!important;transition:transform .16s,color .2s}
+nav.pill-tabs button:hover,nav.pill-tabs button[aria-selected=true]{background:transparent!important;box-shadow:none!important;color:var(--pill-ink)!important}
+nav.pill-tabs button .pill-fill{position:absolute;top:100%;left:50%;width:var(--pill-reach,200%);height:var(--pill-reach,200%);margin:calc(var(--pill-reach,200%)/-2) 0 0 calc(var(--pill-reach,200%)/-2);border-radius:50%;background:var(--pill-fill-color);transform:scale(0);transition:transform .36s cubic-bezier(.4,0,.2,1);z-index:-1;pointer-events:none}
+nav.pill-tabs .pill-face,nav.pill-tabs .pill-face-alt{display:flex;align-items:center;justify-content:center;pointer-events:none;transition:transform .42s cubic-bezier(.22,1,.36,1);line-height:1.3}
+nav.pill-tabs .pill-face-alt{position:absolute;inset:0;transform:translateY(31px);color:var(--pill-ink)!important}
+nav.pill-tabs button:is(:hover,:focus-visible,[aria-selected=true]) .pill-fill{transform:scale(1);transition-duration:.5s;transition-timing-function:cubic-bezier(.22,1,.36,1)}
+nav.pill-tabs button:is(:hover,:focus-visible,[aria-selected=true]) .pill-face{transform:translateY(-31px)}
+nav.pill-tabs button:is(:hover,:focus-visible,[aria-selected=true]) .pill-face-alt{transform:translateY(0)}
+nav.pill-tabs .pill-dot{position:absolute;left:0;bottom:5px;width:4px;height:4px;background:#70502d;border-radius:50%;pointer-events:none;z-index:3}
+:root[data-theme=dark] nav.pill-tabs button,:root[data-theme=dark] nav.pill-tabs button:hover,:root[data-theme=dark] nav.pill-tabs button[aria-selected=true]{background:transparent!important;box-shadow:none!important}
+:root[data-theme=dark] nav.pill-tabs .pill-face{color:#f4e6d2!important}
+:root[data-theme=dark] nav.pill-tabs button[aria-selected=true]{font-weight:650}
+@media(prefers-reduced-motion:reduce){nav.pill-tabs button .pill-fill,nav.pill-tabs .pill-face,nav.pill-tabs .pill-face-alt{transition:none!important}}
+html:root[data-theme=dark] body nav.pill-tabs button[role=tab]:not(:disabled):hover{background:transparent!important;box-shadow:none!important}

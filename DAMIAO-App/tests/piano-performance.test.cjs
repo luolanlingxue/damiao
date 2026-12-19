@@ -1,0 +1,25 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+(async()=>{
+ let now=0,tick,pending=null;const notes=new Map(),motions=[],published=[];
+ const order='1234567890qwertyuiopasdfghjklzxcvbnm',steps=[0,2,4,5,7,9,11];
+ const piano={enabled:true,loaded:61,volume:.6,octave:0,midi(code,sharp){const char=code.startsWith('Digit')?code.slice(5):code.slice(3).toLowerCase(),i=order.indexOf(char);if(i<0)return null;const n=36+Math.floor(i/7)*12+steps[i%7];return sharp?(n<96&&[0,2,5,7,9].includes(n%12)?n+1:null):n;},warm:async()=>{if(pending)await pending;},trigger:(id,code,sharp)=>notes.set(id,{code,sharp}),lift:id=>notes.delete(id),stop:()=>notes.clear(),get active(){return [...notes.values()];}};
+ const window={Piano:piano,PetState:{allows:()=>true},pianoPanelOpen:true,chrome:{webview:{postMessage:m=>published.push(JSON.parse(m.slice(12)))}}};
+ const context=vm.createContext({window,Piano:piano,PetState:window.PetState,performance:{now:()=>now},setInterval:f=>{tick=f;},press:(code,on)=>motions.push({code,on}),console});
+ vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/piano-performance.js'),'utf8'),context);
+ const p=window.PianoPerformance;
+ vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/piano-library.js'),'utf8'),context);
+ const lawrence=window.PianoLibrary.builtins.find(s=>s.id==='lawrence');assert.equal(p.parse(lawrence.score).length,72);assert.equal(lawrence.bpm,180);
+ assert.equal(p.decode('T').sharp,true);assert.equal(p.decode('!').code,'Digit1');assert.equal(p.decode('U'),null);assert.equal(p.decode('M'),null);
+ assert.equal(p.parse('t t | [tyo] -\nT').length,5);
+ for(const bad of ['', '[tt]','[]','[ty','<script>','中','t:0','t:49','t:abc'])assert.throws(()=>p.parse(bad));
+ assert.equal(p.parse('[tT]').length,1);assert.equal(p.parse('[t:12 y]')[0].notes[0].hold,12);
+ await p.play('[tyo] - T',120);tick();assert.equal(notes.size,3);assert.equal(motions.filter(m=>m.on).length,3);
+ now=400;tick();assert.equal(notes.size,0);now=500;tick();assert.equal(published.at(-1).token,'-');now=1000;tick();assert.equal(notes.size,1);assert.equal([...notes.values()][0].sharp,true);
+ p.manualInput();assert.equal(notes.size,0);now=2000;tick();assert.equal(published.at(-1).playing,false);
+ await p.play('tttt',100);tick();piano.stop();assert.equal(notes.size,0);now=3000;tick();assert.equal(published.at(-1).playing,false);
+ let resolve;pending=new Promise(r=>resolve=r);const down=window.PianoPanelCommand({type:'note',key:'t',down:true});await window.PianoPanelCommand({type:'note',key:'t',down:false});resolve();await down;pending=null;assert.equal(notes.size,0,'release during loading must not leave a stuck note');
+ await window.PianoPanelCommand({type:'note',key:'t',down:true});await window.PianoPanelCommand({type:'note',key:'Y',down:true});assert.equal(notes.size,2);await window.PianoPanelCommand({type:'release-pointer'});assert.equal(notes.size,0);
+ await p.play('[t:3 y] y y -',120);tick();assert.equal(notes.size,2);now=3400;tick();assert.equal(notes.size,1,'left-hand note remains after short melody ends');now=3500;tick();assert.equal(notes.size,2);now=4000;tick();assert.equal(notes.size,2);now=4500;tick();assert.equal(notes.size,0,'sustained chord releases after its own duration');
+ const intro=p.parse(lawrence.score);assert.equal(intro.length,72);assert.equal(intro[0].notes.length,4);assert.equal(intro[36].notes.length,5);assert.equal(intro[42].notes.length,4);
+ console.log('PASS: score syntax, black keys, chords, independent holds, cancellation, pointer chords and load/release race');
+})().catch(e=>{console.error(e);process.exitCode=1;});

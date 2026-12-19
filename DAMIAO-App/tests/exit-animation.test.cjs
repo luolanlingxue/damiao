@@ -1,0 +1,10 @@
+const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),assert=require('node:assert/strict');
+const canvas=()=>({getContext:()=>({})});const context=vm.createContext({window:{},document:{createElement:canvas}});
+vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/exit-animation.js'),'utf8'),context);const pose=context.window.ExitAnimation.pose;
+assert.equal(pose(0).open,0);assert.equal(pose(600).open,1);assert.equal(pose(1100).cute,1);assert.equal(pose(1700).pull,0);assert.equal(pose(2200).pull,1);assert.equal(pose(2200).avatarAlpha,0);assert.equal(pose(2200).devices,1);assert.equal(pose(2650).devices,0);assert.equal(pose(3000).collapse,1);assert(pose(3130).star>.8);assert.equal(pose(3700).fade,0);assert(pose(3700).done);
+let previous=pose(0);for(let t=10;t<=3700;t+=10){const p=pose(t);for(const [key,v]of Object.entries(p)){if(typeof v==='number'){assert(Number.isFinite(v));assert(v>=0&&v<=1);assert(Math.abs(v-previous[key])<.16,key+' discontinuity');}}assert(p.pull>=previous.pull);assert(p.scale<=previous.scale);if(p.avatarAlpha>0)assert.equal(p.devices,1,'devices remain visible until pet disappears');previous=p;}
+const source=fs.readFileSync(path.join(__dirname,'../web/exit-animation.js'),'utf8');assert(source.includes('avatarOnly:true,pose:liftPose'));assert(source.includes('limb(arm.root,rest,0);paw(rest,0)'));assert(!source.includes('out.scale(p.devices,p.devices)'));
+const native=fs.readFileSync(path.join(__dirname,'../Program.cs'),'utf8');assert(native.includes('exitPending)return'));assert(native.includes('message=="exit-complete"&&exitPending'));assert(native.includes('Interval=7500'));assert(native.includes('e.Cancel=true;RequestExit()'));
+console.log('PASS: portal, cute pose, suction, cross flash, fade continuity, native completion guard and fallback');
+
+for(let t=1100;t<=1700;t+=10){assert.equal(pose(t).cute,1);assert.equal(pose(t).lift,0);assert.equal(pose(t).pull,0);assert.equal(pose(t).scale,1);}assert(native.includes('catch{}prefs.PianoMode=false;prefs.Scale'));assert(!native.includes('>=0)ShowPianoPanel();'));

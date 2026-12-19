@@ -1,0 +1,45 @@
+:root[data-theme=dark]{color-scheme:dark;--ui-bg:#242321;--ui-surface:#302e2a;--ui-panel:#39352f;--ui-border:#494238;--ui-text:#fff7eb;--ui-muted:#e0d5c5;--ui-accent:#d0a36b;--ui-accent-hover:#dfb781;--ui-key-white:#e6ded0;--ui-focus:#d5ad7a;background:var(--ui-bg);color:var(--ui-text)}
+:root[data-theme=dark] body{background:var(--ui-bg)!important;color:var(--ui-text)!important}
+:root[data-theme=dark] :is(h1,h2,h3,strong,.time,.title){color:var(--ui-text)!important}
+:root[data-theme=dark] :is(p,small,label,output,.hint,.card-meta,.greeting small,#phase,.eyebrow,.next,.field,.range-ticks,.select-row,.inline-range,.hints,.score-help,#libraryNotice,#progress,#range,#load,#note,footer,.instrument-bar,.feature span,.resources small,.row span,summary small,.save-note,#relative,.more-note,#editor-tag){color:var(--ui-muted)!important}
+:root[data-theme=dark] :is(.group,.card,.score,.resources,dialog){background:var(--ui-surface)!important;border-color:var(--ui-border)!important;color:var(--ui-text)!important;box-shadow:none}
+:root[data-theme=dark] :is(.feature,details,.instrument,.avatar,.logo,.demo-status,footer,#damiao-navigation){background:var(--ui-panel)!important;border-color:var(--ui-border)!important;color:var(--ui-text)!important;box-shadow:none}
+:root[data-theme=dark] :is(.tabs,nav){background:#34312c!important}
+:root[data-theme=dark] button{background:#423a30;color:#fff1dc;border-color:var(--ui-border);box-shadow:none}
+:root[data-theme=dark] button:hover{background:#514432}
+:root[data-theme=dark] :is(nav button,.tabs button,.card-main,.resources>button,.icon,.close,footer button){background:transparent!important;color:var(--ui-muted)!important}
+:root[data-theme=dark] :is(nav button[aria-selected=true],.tabs button[aria-selected=true],.demos button.selected){background:#5a4730!important;color:#ffdfa8!important}
+:root[data-theme=dark] :is(.primary,.add,#confirm-ok){background:var(--ui-accent)!important;color:#2d251b!important;border-color:var(--ui-accent)!important}
+:root[data-theme=dark] :is(.switch,.toggle){background:#615b52!important}
+:root[data-theme=dark] :is(.switch,.toggle)[aria-checked=true]{background:var(--ui-accent)!important}
+:root[data-theme=dark] :is(input:not([type=range]),textarea,select){background:#292723!important;color:var(--ui-text)!important;border-color:#645744!important}
+:root[data-theme=dark] :is(input,textarea)::placeholder{color:#cfc1ad!important}
+:root[data-theme=dark] .wheel button{background:transparent!important;color:#c7b9a5!important}
+:root[data-theme=dark] .wheel button.selected{color:#ffe0b0!important}
+:root[data-theme=dark] :is(.row+.row,.resources>button+button,#more){border-color:var(--ui-border)!important}
+:root[data-theme=dark] .pkey.white{background:linear-gradient(100deg,#eee7dc,#ddd4c5)!important;color:#40372f!important;border-color:#bdb09c!important;box-shadow:inset 0 -5px #c9bdab,0 2px 2px #0003}
+:root[data-theme=dark] .pkey.black{background:linear-gradient(100deg,#4b4237,#6f5d47)!important;color:#fff1dc!important;border-color:#8e7757!important;box-shadow:inset 0 -5px #3a332c,0 3px 3px #0005}
+:root[data-theme=dark] .pkey.active{background:#e1b779!important;color:#30271b!important;box-shadow:inset 0 -2px #ac804b}
+:root[data-theme=dark] .pkey :is(span,.notename){color:inherit!important}
+:root[data-theme=dark] .solfege{background:#cfc3af!important}
+:root[data-theme=dark] .card.off .time{color:#c7b9a8!important}
+:root[data-theme=dark] #toast{background:#ddba88!important;color:#2c241a!important}
+:root[data-theme=dark] #error,:root[data-theme=dark] .error{color:#ffb9a2!important}
+:root[data-theme=dark] dialog::backdrop{background:#0009}
+:root[data-theme=dark] :is(.feature svg){stroke:#d7b17e}
+:root[data-theme=dark] #damiao-navigation button:hover{background:#53432f!important}
+:root[data-theme=dark] #nav-theme{color:#e4ba7e!important}
+
+:root[data-theme=dark] :is(summary,.demo-status,.shortcuts button,.sub-button,.demos button,.resources>button){color:#f4e6d2!important;font-weight:500}
+:root[data-theme=dark] :is(nav button,.tabs button,.select-row,.inline-range){font-weight:500}
+:root[data-theme=dark] .notename{opacity:.9}
+
+/* Keep toolbar styling separate so its ID specificity cannot hide selected tabs. */
+:root[data-theme=dark] #damiao-navigation button{color:var(--ui-muted)!important}
+:root[data-theme=dark] :is(nav button[aria-selected=true],.tabs button[aria-selected=true],.demos button.selected){background:#d6b17d!important;color:#292218!important;box-shadow:inset 0 0 0 1px #f4d7ac!important;font-weight:650}
+:root[data-theme=dark] :is(nav button,.tabs button,.demos button):not([aria-selected=true]):not(.selected):hover{background:#514739!important;color:#fff3df!important;box-shadow:inset 0 0 0 1px #9b7e57!important}
+:root[data-theme=dark] :is(button,input,select,textarea,summary):focus-visible{outline:2px solid #f0c88e!important;outline-offset:3px}
+:root[data-theme=dark] select:focus{border-color:#efc387!important;box-shadow:0 0 0 2px #d6b17d44}
+:root[data-theme=dark] option{background:#302e2a;color:#f4e9d9}
+:root[data-theme=dark] option:checked{background:#d6b17d!important;color:#292218!important}
+:root[data-theme=dark] :is(.switch,.toggle)[aria-checked=true]{box-shadow:0 0 0 1px #efd1a4!important}

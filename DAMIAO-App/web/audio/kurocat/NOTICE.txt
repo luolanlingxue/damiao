@@ -1,0 +1,6 @@
+KuroCat original typing recordings and keyboard sound mapping
+Source: https://github.com/qianyiai/KuroCat/tree/e428e2b083f47cc75f1e67ae5fdc7ff1b4b51c0c/src/assets/audio/typing
+Playback reference: src/audio.ts at the same commit.
+Copyright (c) 2026 KuroCat Contributors
+License: MIT (full text in LICENSE.txt).
+The 18 MP3 files are unmodified. DAMIAO adapts key-code mapping and uses its independent key volume.

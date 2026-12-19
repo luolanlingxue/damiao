@@ -1,0 +1,7 @@
+AutoPiano original piano recordings (61 unmodified MP3 files)
+Source: https://github.com/AutoPiano/AutoPiano/tree/2f3f519648215c4b10b4b0869b59b095a6d73593/static/samples/piano
+Mapping reference: src/config/notes.js at the same commit.
+Upstream license: GNU GPL v3, full license retained in LICENSE.txt.
+Each upstream Git blob hash is recorded in manifest.json.
+DAMIAO uses an independently implemented local sample player and the standard keyboard mapping.
+These are the publicly archived project samples; identity with the current live site's treble upright selection has not been verified.

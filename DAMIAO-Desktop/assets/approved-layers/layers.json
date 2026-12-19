@@ -1,0 +1,14 @@
+{
+  "purpose": "approved-art-maintenance-reference",
+  "version": 1,
+  "canvas": {"width": 800, "height": 650},
+  "palette": {"fur": "#fffaf4", "bodyOutline": "#80594b", "capeOutline": "#4a220d", "shadow": "#e4dad5", "padOutline": "#d8a780"},
+  "anchors": {"leftShoulder": {"x":265,"y":335}, "rightShoulder": {"x":400,"y":335}},
+  "layers": ["capeRear", "tail", "body", "upperArms", "capeFront", "head", "foregroundForearm", "palmPads", "effects"],
+  "images": {
+    "approved-atlas.png": {"width":1312,"height":1199,"role":"processed-reference-atlas"},
+    "cape-front.png": {"width":656,"height":90,"role":"front-only","placement":{"x":70,"y":314.527027027,"width":520,"height":57.7702702703}},
+    "cape-rear.png": {"width":800,"height":650,"role":"rear-only-scene-coordinates"}
+  },
+  "importablePack": false
+}

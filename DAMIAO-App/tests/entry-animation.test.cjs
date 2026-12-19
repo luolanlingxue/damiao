@@ -1,0 +1,6 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');const c=vm.createContext({window:{},document:{createElement:()=>({getContext:()=>({})})}});vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/entry-animation.js'),'utf8'),c);const pose=c.window.EntryAnimation.pose;
+assert.equal(pose(0).x,-210);assert.equal(pose(950).x,335);assert.equal(pose(950).rotation,0);assert.equal(pose(950).lid,0);assert.equal(pose(1750).lid,1);assert.equal(pose(2400).peek,1);assert.equal(pose(2700).emerge,0);assert.equal(pose(3700).emerge,1);assert.equal(pose(3900).boxAlpha,0);assert.equal(pose(4000).devices,1);assert(pose(4200).done);
+let prev=pose(0);for(let t=10;t<=4200;t+=10){const p=pose(t);for(const v of Object.values(p))if(typeof v==='number')assert(Number.isFinite(v));assert(p.flight>=prev.flight);assert(p.emerge>=prev.emerge);assert(p.boxAlpha<=prev.boxAlpha);assert(Math.abs(p.x-prev.x)<10);prev=p;}
+console.log('PASS: three-roll landing, single-paw upward lid launch, peek hold, whole-pet emergence and default handoff');
+
+assert.equal(pose(1400).push,1);assert(pose(1400).hand>0);assert.equal(pose(1400).peek,0);assert.equal(pose(1850).hand,0);

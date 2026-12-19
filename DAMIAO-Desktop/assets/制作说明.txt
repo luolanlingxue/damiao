@@ -1,0 +1,6 @@
+制作方式：内置 image_gen 图像工具（透明背景抠图），随后将透明 PNG 等比缩放并封装为多尺寸 ICO。
+原图：用户提供的星星眼大喵头像。
+输出：damiao-logo.png（透明背景）、damiao.ico（16/24/32/48/64/128/256 像素）。
+
+实际图像提示词：
+Use case: background-extraction. Edit target: supplied image of DAMIAO cat in yellow hood with star eyes. Remove ONLY the burgundy/magenta background to actual transparent alpha. Preserve the exact approved character identity, face proportions, original star eyes, cheerful small mouth, yellow pointed hood, orange tuft and long thin whiskers. No redraw or redesign, no extra details or text. Extract the head with a little of the existing yellow cape and red bow beneath the chin, finish its lower edge cleanly for a standalone software icon/logo. Center the complete silhouette on a square transparent canvas with modest safe padding, ensuring no whisker tips, ears or tuft are clipped. Clean anti-aliased edges with no colored background fringe, no shadow, no white background.
